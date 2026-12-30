@@ -5,7 +5,40 @@ import streamlit.components.v1 as components
 import random
 import time
 import streamlit.components.v1 as components
+with open("music.mp3", "rb") as file:
+    music_data = base64.b64encode(file.read()).decode()
 
+components.html(f"""
+<div style="text-align:center; padding:8px;">
+    <audio id="bgmusic" loop>
+        <source src="data:audio/mpeg;base64,{music_data}"
+                type="audio/mpeg">
+    </audio>
+
+    <button id="musicBtn"
+        style="background:#ff69b4; color:white;
+        border:none; padding:12px 22px;
+        border-radius:20px; font-weight:bold;
+        cursor:pointer;">
+        🎵 PUTAR MUSIK
+    </button>
+</div>
+
+<script>
+const music = document.getElementById("bgmusic");
+const btn = document.getElementById("musicBtn");
+
+btn.onclick = function() {
+    if (music.paused) {
+        music.play();
+        btn.innerHTML = "🔊 MATIKAN MUSIK";
+    } else {
+        music.pause();
+        btn.innerHTML = "🎵 PUTAR MUSIK";
+    }
+};
+</script>
+""", height=65)
 components.html("""
 <script>
 const doc = window.parent.document;
