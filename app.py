@@ -218,25 +218,44 @@ def init():
         if key not in st.session_state:
             st.session_state[key] = value
 
+
 def new_question():
     import random
 
     level = LEVELS[st.session_state.level]
+    operasi = random.choice(["+", "-", "×", "÷"])
 
     a = random.randint(1, level["max"])
     b = random.randint(1, level["max"])
 
-    soal_baru = (a, b)
+    if operasi == "+":
+        hasil = a + b
+
+    elif operasi == "-":
+        if a < b:
+            a, b = b, a
+        hasil = a - b
+
+    elif operasi == "×":
+        hasil = a * b
+
+    else:
+        hasil = a * b
+        a = hasil
+        operasi = "÷"
+
+    soal_baru = (a, operasi, b)
 
     while (
         "last_question" in st.session_state
         and soal_baru == st.session_state.last_question
     ):
-        a = random.randint(1, level["max"])
-        b = random.randint(1, level["max"])
-        soal_baru = (a, b)
+        return new_question()
 
     st.session_state.last_question = soal_baru
+    st.session_state.question = f"{a} {operasi} {b}"
+    st.session_state.answer = hasil
+
 
     # Menyimpan pertanyaan dan jawaban
     st.session_state.question = f"{a} × {b}"
