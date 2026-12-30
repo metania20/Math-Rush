@@ -300,8 +300,7 @@ if (
                 level = LEVELS[level_index]
 
                 with cols[j]:
-                    terbuka = level_index <= st.session_state.unlocked_level
-
+                    terbuka = True
                     st.markdown(
                         f"### {level['emoji']} LEVEL {level_index + 1}"
                     )
