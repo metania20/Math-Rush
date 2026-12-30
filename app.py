@@ -2,6 +2,43 @@
 import streamlit as st
 import random
 import time
+import streamlit.components.v1 as components
+
+components.html("""
+<script>
+const parentDoc = window.parent.document;
+
+if (!parentDoc.body.dataset.clickSoundReady) {
+    parentDoc.body.dataset.clickSoundReady = "true";
+
+    parentDoc.addEventListener("click", function(event) {
+        const button = event.target.closest("button");
+
+        if (button) {
+            const audio = new (window.parent.AudioContext || 
+                               window.parent.webkitAudioContext)();
+
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(650, audio.currentTime);
+
+            gain.gain.setValueAtTime(0.12, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001, audio.currentTime + 0.12
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.12);
+        }
+    });
+}
+</script>
+""", height=0)
 from streamlit_autorefresh import st_autorefresh
 
 st.set_page_config(
