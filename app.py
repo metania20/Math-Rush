@@ -22,17 +22,17 @@ h1, h2, h3, p, label {
 .stButton button {
     width: 100%;
     border-radius: 12px;
-    height: 45px;
+    height: 50px;
     font-weight: bold;
 }
 </style>
 """, unsafe_allow_html=True)
 
 LEVELS = [
-    {"name": "Pemula", "max": 5, "target": 5},
-    {"name": "Menengah", "max": 10, "target": 10},
-    {"name": "Sulit", "max": 20, "target": 15},
-    {"name": "Master", "max": 50, "target": 20}
+    {"name": "Pemula", "max": 5, "target": 5, "emoji": "🌱"},
+    {"name": "Menengah", "max": 10, "target": 10, "emoji": "🔥"},
+    {"name": "Sulit", "max": 20, "target": 15, "emoji": "🚀"},
+    {"name": "Master", "max": 50, "target": 20, "emoji": "👑"}
 ]
 
 def init():
@@ -45,8 +45,9 @@ def init():
         "question": None,
         "answer": None,
         "start_time": 0,
+        "level_complete": False,
+        "time_up": False,
         "finished": False,
-        "unlocked": 0,
         "feedback": ""
     }
 
@@ -62,55 +63,85 @@ def new_question():
     st.session_state.question = f"{a} × {b}"
     st.session_state.answer = a * b
 
-def start_game():
+def start_game(level_index):
+    st.session_state.level = level_index
     st.session_state.score = 0
     st.session_state.correct = 0
     st.session_state.wrong = 0
-    st.session_state.level = 0
     st.session_state.playing = True
+    st.session_state.level_complete = False
+    st.session_state.time_up = False
     st.session_state.finished = False
     st.session_state.start_time = time.time()
     st.session_state.feedback = ""
     new_question()
 
-def next_level():
-    st.session_state.level += 1
-    st.session_state.correct = 0
-    st.session_state.wrong = 0
-    st.session_state.start_time = time.time()
-    st.session_state.feedback = ""
-    new_question()
+def back_to_menu():
+    st.session_state.playing = False
+    st.session_state.level_complete = False
+    st.session_state.time_up = False
+    st.session_state.finished = False
 
 init()
 
 st.title("⚡ MATH RUSH")
-st.caption("Tantangan kecepatan perkalian matematika")
+st.caption("Tantangan Kecepatan Perkalian Matematika")
 
-if not st.session_state.playing and not st.session_state.finished:
+# HALAMAN PILIH LEVEL
+if not st.session_state.playing and not st.session_state.level_complete and not st.session_state.time_up and not st.session_state.finished:
 
-    st.markdown("## Selamat Datang!")
-    st.write("Uji kemampuan perkalianmu dan selesaikan semua level.")
+    st.markdown("<h2 style='text-align:center'>Selamat Datang!</h2>", unsafe_allow_html=True)
+    st.write("Pilih level permainan yang ingin kamu coba.")
 
-    st.info("""
-    🌱 Pemula: Perkalian 1–5
-    🔥 Menengah: Perkalian 1–10
-    🚀 Sulit: Perkalian 1–20
-    👑 Master: Perkalian 1–50
-    """)
+    st.markdown("---")
 
-    if st.button("▶ MULAI PERMAINAN"):
-        start_game()
-        st.rerun()
+    col1, col2 = st.columns(2)
 
+    with col1:
+        st.markdown("### 🌱 LEVEL 1")
+        st.write("**PEMULA**")
+        st.write("Perkalian 1–5")
+        st.write("Target: 5 jawaban benar")
+        if st.button("PILIH PEMULA"):
+            start_game(0)
+            st.rerun()
+
+        st.markdown("### 🚀 LEVEL 3")
+        st.write("**SULIT**")
+        st.write("Perkalian 1–20")
+        st.write("Target: 15 jawaban benar")
+        if st.button("PILIH SULIT"):
+            start_game(2)
+            st.rerun()
+
+    with col2:
+        st.markdown("### 🔥 LEVEL 2")
+        st.write("**MENENGAH**")
+        st.write("Perkalian 1–10")
+        st.write("Target: 10 jawaban benar")
+        if st.button("PILIH MENENGAH"):
+            start_game(1)
+            st.rerun()
+
+        st.markdown("### 👑 LEVEL 4")
+        st.write("**MASTER**")
+        st.write("Perkalian 1–50")
+        st.write("Target: 20 jawaban benar")
+        if st.button("PILIH MASTER"):
+            start_game(3)
+            st.rerun()
+
+    st.markdown("---")
+    st.info("⏱ Setiap level memiliki batas waktu 60 detik.")
+
+# HALAMAN PERMAINAN
 if st.session_state.playing:
 
-    remaining = 60 - int(
-        time.time() - st.session_state.start_time
-    )
+    remaining = 60 - int(time.time() - st.session_state.start_time)
 
     if remaining <= 0:
         st.session_state.playing = False
-        st.session_state.feedback = "Waktu habis!"
+        st.session_state.time_up = True
         st.rerun()
 
     st_autorefresh(interval=1000, key="timer")
@@ -118,27 +149,23 @@ if st.session_state.playing:
     level = LEVELS[st.session_state.level]
 
     st.subheader(
-        f"Level {st.session_state.level + 1}: {level['name']}"
+        f"{level['emoji']} Level {st.session_state.level + 1}: {level['name']}"
     )
 
     col1, col2 = st.columns(2)
-
     col1.metric("⏱ Waktu", f"{remaining} detik")
     col2.metric("🏆 Skor", st.session_state.score)
 
     st.progress(
-        st.session_state.correct / level["target"]
+        min(st.session_state.correct / level["target"], 1.0)
     )
 
-    st.write(
-        f"Target: {level['target']} jawaban benar"
-    )
+    st.write(f"Target: {level['target']} jawaban benar")
 
     st.markdown("---")
 
     st.markdown(
-        f"<h1 style='text-align:center;font-size:55px'>"
-        f"{st.session_state.question} = ?</h1>",
+        f"<h1 style='text-align:center;font-size:55px'>{st.session_state.question} = ?</h1>",
         unsafe_allow_html=True
     )
 
@@ -160,50 +187,54 @@ if st.session_state.playing:
                 st.session_state.wrong += 1
                 st.session_state.feedback = "❌ Jawaban belum tepat!"
 
-            new_question()
-
             if st.session_state.correct >= level["target"]:
                 st.session_state.playing = False
-                st.session_state.unlocked = max(
-                    st.session_state.unlocked,
-                    st.session_state.level + 1
-                )
+                st.session_state.level_complete = True
+            else:
+                new_question()
 
             st.rerun()
 
     st.write(st.session_state.feedback)
 
     col1, col2 = st.columns(2)
-
     col1.metric("Benar", st.session_state.correct)
     col2.metric("Salah", st.session_state.wrong)
 
-    if st.session_state.correct >= level["target"]:
-        st.success("🎉 Level berhasil diselesaikan!")
+# HALAMAN LEVEL SELESAI
+if st.session_state.level_complete:
 
-        if st.session_state.level == 3:
-            st.session_state.finished = True
-            st.success("🏆 KAMU MASTER PERKALIAN!")
-            if st.button("Lihat hasil akhir"):
-                st.rerun()
-        else:
-            if st.button("Lanjut ke Level Berikutnya"):
-                next_level()
-                st.rerun()
+    st.success("🎉 SELAMAT! LEVEL BERHASIL DISELESAIKAN!")
 
-    elif remaining <= 0:
-        st.error("Waktu habis!")
+    st.metric("Skor", st.session_state.score)
 
-if st.session_state.finished:
-    st.title("🏆 SELAMAT!")
-    st.subheader("Kamu berhasil menyelesaikan semua level!")
-    st.metric("Total Skor", st.session_state.score)
+    if st.session_state.level == 3:
+        st.title("🏆 KAMU MASTER PERKALIAN!")
+    else:
+        next_index = st.session_state.level + 1
 
-    if st.button("Main Lagi"):
-        st.session_state.finished = False
-        start_game()
+        if st.button("LANJUT KE LEVEL BERIKUTNYA"):
+            start_game(next_index)
+            st.rerun()
+
+    if st.button("KEMBALI PILIH LEVEL"):
+        back_to_menu()
         st.rerun()
 
-if not st.session_state.playing and not st.session_state.finished:
-    if st.session_state.unlocked > 0:
-        st.info("Kamu bisa mencoba permainan kembali dari awal.")
+# HALAMAN WAKTU HABIS
+if st.session_state.time_up:
+
+    st.error("⏰ Waktu habis!")
+
+    st.write(f"Jawaban benar: {st.session_state.correct}")
+    st.write(f"Jawaban salah: {st.session_state.wrong}")
+    st.metric("Skor akhir", st.session_state.score)
+
+    if st.button("COBA LAGI"):
+        start_game(st.session_state.level)
+        st.rerun()
+
+    if st.button("PILIH LEVEL LAIN"):
+        back_to_menu()
+        st.rerun()
+inan kembali dari awal.")
