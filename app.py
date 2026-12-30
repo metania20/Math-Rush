@@ -27,10 +27,15 @@ components.html("""
 const music = document.getElementById("bgmusic");
 const btn = document.getElementById("musicBtn");
 
-btn.onclick = function() {
+btn.onclick = async function() {
     if (music.paused) {
-        music.play();
-        btn.innerHTML = "🔊 MATIKAN MUSIK";
+        try {
+            await music.play();
+            btn.innerHTML = "🔊 MATIKAN MUSIK";
+        } catch (error) {
+            btn.innerHTML = "⚠️ MUSIK GAGAL DIPUTAR";
+            console.log(error);
+        }
     } else {
         music.pause();
         btn.innerHTML = "🎵 PUTAR MUSIK";
