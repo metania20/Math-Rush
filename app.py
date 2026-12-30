@@ -13,12 +13,29 @@ st.set_page_config(
 st.markdown("""
 <style>
 .stApp {
-    background: #101827;
-    color: white;
+    background: #FFF5F8;
+    color: #702C48;
 }
 
 h1, h2, h3, p, label {
-    color: white !important;
+    color: #702C48 !important;
+}
+
+/* Background utama */
+[data-testid="stAppViewContainer"] {
+    background: #FFF5F8;
+}
+
+/* Area konten */
+[data-testid="stHeader"] {
+    background: #FFF5F8;
+}
+
+/* Kotak informasi */
+.stAlert {
+    background: #FCE7F0 !important;
+    color: #702C48 !important;
+    border-radius: 12px;
 }
 
 /* Tombol pink soft */
