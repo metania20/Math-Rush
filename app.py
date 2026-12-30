@@ -286,7 +286,43 @@ if st.session_state.playing:
         st.rerun()
 
     st.write(st.session_state.feedback)
+if st.session_state.feedback == "✅ Jawaban benar!":
+    components.html("""
+    <script>
+    const ctx = new (window.parent.AudioContext || window.parent.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
 
+    osc.type = "sine";
+    osc.frequency.value = 1000;
+    gain.gain.value = 0.5;
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.3);
+    </script>
+    """, height=0)
+
+elif st.session_state.feedback == "❌ Jawaban belum tepat!":
+    components.html("""
+    <script>
+    const ctx = new (window.parent.AudioContext || window.parent.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "square";
+    osc.frequency.value = 180;
+    gain.gain.value = 0.5;
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.4);
+    </script>
+    """, height=0)
 col1, col2 = st.columns(2)
 col1.metric("Benar", st.session_state.correct)
 col2.metric("Salah", st.session_state.wrong)
