@@ -297,8 +297,7 @@ if (
     st.markdown("---")
     st.info("⏱ Setiap level memiliki batas waktu 60 detik.")
 
-# PERMAINAN
-if st.session_state.playing:
+# INISIALISASI PROGRES
 if "unlocked_level" not in st.session_state:
     st.session_state.unlocked_level = 0
 
@@ -310,10 +309,12 @@ if "total_score" not in st.session_state:
 
 if "level_rewards" not in st.session_state:
     st.session_state.level_rewards = 0
+
+# PERMAINAN
+if st.session_state.playing:
     remaining = 60 - int(
         time.time() - st.session_state.start_time
     )
-
     if remaining <= 0:
         st.session_state.playing = False
         st.session_state.time_up = True
