@@ -176,10 +176,17 @@ h1, h2, h3, p, label {
 
 LEVELS = [
     {"name": "Pemula", "max": 5, "target": 10, "emoji": "🌱"},
+    {"name": "Dasar", "max": 7, "target": 10, "emoji": "🌼"},
     {"name": "Menengah", "max": 10, "target": 10, "emoji": "🔥"},
-    {"name": "Sulit", "max": 20, "target": 20, "emoji": "🚀"},
-    {"name": "Master", "max": 50, "target": 20, "emoji": "👑"}
+    {"name": "Terampil", "max": 12, "target": 10, "emoji": "⭐"},
+    {"name": "Cepat", "max": 15, "target": 15, "emoji": "⚡"},
+    {"name": "Mahir", "max": 20, "target": 15, "emoji": "🚀"},
+    {"name": "Expert", "max": 25, "target": 15, "emoji": "💎"},
+    {"name": "Master", "max": 30, "target": 20, "emoji": "👑"},
+    {"name": "Legend", "max": 40, "target": 20, "emoji": "🏆"},
+    {"name": "Ultimate", "max": 50, "target": 20, "emoji": "🌈"}
 ]
+
 
 def init():
     defaults = {
