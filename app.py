@@ -8,10 +8,10 @@ import streamlit.components.v1 as components
 with open("music.mp3", "rb") as file:
     music_data = base64.b64encode(file.read()).decode()
 
-components.html(f"""
+components.html("""
 <div style="text-align:center; padding:8px;">
     <audio id="bgmusic" loop>
-        <source src="data:audio/mpeg;base64,{music_data}"
+        <source src="data:audio/mpeg;base64,MUSIC_DATA"
                 type="audio/mpeg">
     </audio>
 
@@ -23,7 +23,6 @@ components.html(f"""
         🎵 PUTAR MUSIK
     </button>
 </div>
-
 <script>
 const music = document.getElementById("bgmusic");
 const btn = document.getElementById("musicBtn");
@@ -38,7 +37,7 @@ btn.onclick = function() {
     }
 };
 </script>
-""", height=65)
+""".replace("MUSIC_DATA", music_data), height=65)
 components.html("""
 <script>
 const doc = window.parent.document;
