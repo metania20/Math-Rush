@@ -21,27 +21,25 @@ h1, h2, h3, p, label {
     color: white !important;
 }
 
-/* Tombol utama */
+/* Tombol pink soft */
 .stButton button,
 .stFormSubmitButton button {
     width: 100%;
     min-height: 48px;
     border-radius: 12px;
-    background-color: #2563EB !important;
-    color: white !important;
-    border: 1px solid #60A5FA !important;
+    background-color: #F4A7C3 !important;
+    color: #702C48 !important;
+    border: 1px solid #E98EAF !important;
     font-weight: bold;
 }
 
-/* Warna tombol saat diarahkan */
+/* Efek ketika tombol diarahkan */
 .stButton button:hover,
 .stFormSubmitButton button:hover {
-    background-color: #1D4ED8 !important;
+    background-color: #EC8FB3 !important;
     color: white !important;
-    border: 1px solid #93C5FD !important;
+    border: 1px solid #F7BBD0 !important;
 }
-
-/* Kotak input */
 .stNumberInput input {
     background-color: #FFFFFF !important;
     color: #101827 !important;
