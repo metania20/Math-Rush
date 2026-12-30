@@ -117,8 +117,14 @@ def back_to_menu():
 
 init()
 
-st.title("⚡ MATH RUSH")
-st.caption("Tantangan Kecepatan Perkalian Matematika")
+st.markdown("""
+<div class="math-header">
+    <div class="bubble-decoration">🫧 ✨ 🩷</div>
+    <h1>⚡ MATH RUSH ⚡</h1>
+    <p>Tantangan Kecepatan Perkalian Matematika</p>
+    <div class="bubble-decoration">🌸 🫧 🌷</div>
+</div>
+""", unsafe_allow_html=True)
 
 # PILIH LEVEL
 if (
