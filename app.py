@@ -1,5 +1,7 @@
 
 import streamlit as st
+import base64
+import streamlit.components.v1 as components
 import random
 import time
 import streamlit.components.v1 as components
