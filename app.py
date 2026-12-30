@@ -254,45 +254,42 @@ if (
         unsafe_allow_html=True
     )
 
-    st.write("Pilih level permainan yang ingin kamu coba.")
-
+      st.write("Pilih level permainan yang ingin kamu coba.")
     st.markdown("---")
 
-    col1, col2 = st.columns(2)
+    for i in range(0, len(LEVELS), 2):
+        cols = st.columns(2)
 
-    with col1:
-        st.markdown("### 🌱 LEVEL 1")
-        st.write("**PEMULA**")
-        st.write("Perkalian 1–5")
-        st.write("10 soal")
-        if st.button("PILIH PEMULA"):
-            start_game(0)
-            st.rerun()
+        for j in range(2):
+            level_index = i + j
 
-        st.markdown("### 🚀 LEVEL 3")
-        st.write("**SULIT**")
-        st.write("Perkalian 1–20")
-        st.write("20 soal")
-        if st.button("PILIH SULIT"):
-            start_game(2)
-            st.rerun()
+            if level_index < len(LEVELS):
+                level = LEVELS[level_index]
 
-    with col2:
-        st.markdown("### 🔥 LEVEL 2")
-        st.write("**MENENGAH**")
-        st.write("Perkalian 1–10")
-        st.write("10 soal")
-        if st.button("PILIH MENENGAH"):
-            start_game(1)
-            st.rerun()
+                with cols[j]:
+                    terbuka = level_index <= st.session_state.unlocked_level
 
-        st.markdown("### 👑 LEVEL 4")
-        st.write("**MASTER**")
-        st.write("Perkalian 1–50")
-        st.write("20 soal")
-        if st.button("PILIH MASTER"):
-            start_game(3)
-            st.rerun()
+                    st.markdown(
+                        f"### {level['emoji']} LEVEL {level_index + 1}"
+                    )
+                    st.write(f"**{level['name'].upper()}**")
+                    st.write(f"Perkalian 1–{level['max']}")
+                    st.write(f"{level['target']} soal")
+                    st.write(f"🏆 Hadiah: {level['reward']} poin")
+
+                    if terbuka:
+                        if st.button(
+                            f"🔓 PILIH {level['name'].upper()}",
+                            key=f"level_{level_index}"
+                        ):
+                            start_game(level_index)
+                            st.rerun()
+                    else:
+                        st.button(
+                            "🔒 TERKUNCI",
+                            disabled=True,
+                            key=f"locked_{level_index}"
+                        )
 
     st.markdown("---")
     st.info("⏱ Setiap level memiliki batas waktu 60 detik.")
