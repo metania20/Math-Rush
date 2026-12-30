@@ -175,18 +175,17 @@ h1, h2, h3, p, label {
 """, unsafe_allow_html=True)
 
 LEVELS = [
-    {"name": "Pemula", "max": 5, "target": 10, "emoji": "🌱"},
-    {"name": "Dasar", "max": 7, "target": 10, "emoji": "🌼"},
-    {"name": "Menengah", "max": 10, "target": 10, "emoji": "🔥"},
-    {"name": "Terampil", "max": 12, "target": 10, "emoji": "⭐"},
-    {"name": "Cepat", "max": 15, "target": 15, "emoji": "⚡"},
-    {"name": "Mahir", "max": 20, "target": 15, "emoji": "🚀"},
-    {"name": "Expert", "max": 25, "target": 15, "emoji": "💎"},
-    {"name": "Master", "max": 30, "target": 20, "emoji": "👑"},
-    {"name": "Legend", "max": 40, "target": 20, "emoji": "🏆"},
-    {"name": "Ultimate", "max": 50, "target": 20, "emoji": "🌈"}
+    {"name": "Pemula", "max": 5, "target": 10, "emoji": "🌱", "reward": 50},
+    {"name": "Dasar", "max": 7, "target": 10, "emoji": "🌼", "reward": 75},
+    {"name": "Menengah", "max": 10, "target": 10, "emoji": "🔥", "reward": 100},
+    {"name": "Terampil", "max": 12, "target": 10, "emoji": "⭐", "reward": 125},
+    {"name": "Cepat", "max": 15, "target": 15, "emoji": "⚡", "reward": 150},
+    {"name": "Mahir", "max": 20, "target": 15, "emoji": "🚀", "reward": 175},
+    {"name": "Expert", "max": 25, "target": 15, "emoji": "💎", "reward": 200},
+    {"name": "Master", "max": 30, "target": 20, "emoji": "👑", "reward": 250},
+    {"name": "Legend", "max": 40, "target": 20, "emoji": "🏆", "reward": 300},
+    {"name": "Ultimate", "max": 50, "target": 20, "emoji": "🌈", "reward": 500}
 ]
-
 
 def init():
     defaults = {
@@ -300,7 +299,17 @@ if (
 
 # PERMAINAN
 if st.session_state.playing:
+if "unlocked_level" not in st.session_state:
+    st.session_state.unlocked_level = 0
 
+if "level_stars" not in st.session_state:
+    st.session_state.level_stars = {}
+
+if "total_score" not in st.session_state:
+    st.session_state.total_score = 0
+
+if "level_rewards" not in st.session_state:
+    st.session_state.level_rewards = 0
     remaining = 60 - int(
         time.time() - st.session_state.start_time
     )
