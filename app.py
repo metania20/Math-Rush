@@ -254,7 +254,7 @@ if (
         unsafe_allow_html=True
     )
 
-      st.write("Pilih level permainan yang ingin kamu coba.")
+    st.write("Pilih level permainan yang ingin kamu coba.")
     st.markdown("---")
 
     for i in range(0, len(LEVELS), 2):
