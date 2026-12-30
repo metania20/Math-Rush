@@ -268,7 +268,7 @@ if st.session_state.playing:
 
         submit = st.form_submit_button("KIRIM JAWABAN")
 
-if submit:
+    if submit:
     if answer == st.session_state.answer:
         st.session_state.score += 10
         st.session_state.correct += 1
