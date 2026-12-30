@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 import random
 import time
 import streamlit.components.v1 as components
-with open("music.mp3", "rb") as file:
+with open("music.mp3.mp3", "rb") as file:
     music_data = base64.b64encode(file.read()).decode()
 
 components.html("""
