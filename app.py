@@ -62,6 +62,41 @@ h1, h2, h3, p, label {
     color: #101827 !important;
 }
 </style>
+/* Header gelembung Math Rush */
+.math-header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 30px 15px;
+    margin: 15px 0 25px 0;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 10% 20%, #FFFFFF 0 9px, transparent 10px),
+        radial-gradient(circle at 85% 25%, #FFD6E5 0 15px, transparent 16px),
+        radial-gradient(circle at 75% 85%, #FFFFFF 0 10px, transparent 11px),
+        radial-gradient(circle at 20% 90%, #F9C5D8 0 13px, transparent 14px),
+        linear-gradient(135deg, #FAD1E0, #FFF0F5, #FBC4D8);
+    border: 2px solid #F4A7C3;
+    box-shadow: 0 5px 15px rgba(220, 120, 160, 0.15);
+}
+
+.math-header h1 {
+    color: #9D4568 !important;
+    font-size: 38px;
+    font-weight: 900;
+    margin: 0;
+}
+
+.math-header p {
+    color: #92516C !important;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.bubble-decoration {
+    font-size: 22px;
+    letter-spacing: 12px;
+}
 """, unsafe_allow_html=True)
 
 LEVELS = [
