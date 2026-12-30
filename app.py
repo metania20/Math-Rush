@@ -122,6 +122,34 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+
+.level-card {
+    background: linear-gradient(145deg, #fff0f6, #ffe0ed);
+    border: 2px solid #f4a9c8;
+    border-radius: 22px;
+    padding: 20px 12px;
+    margin-bottom: 15px;
+    text-align: center;
+    min-height: 220px;
+    box-shadow: 0 5px 12px rgba(220, 100, 150, 0.15);
+}
+
+.level-card h3 {
+    color: #d63384;
+    margin: 0 0 10px 0;
+}
+
+.level-card h4 {
+    color: #a83268;
+    margin: 5px 0 12px 0;
+}
+
+.level-card p {
+    color: #75445b;
+    margin: 7px 0;
+    font-size: 14px;
+}
+
 .stApp {
     background: #FFF5F8;
     color: #702C48;
