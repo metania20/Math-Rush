@@ -309,18 +309,22 @@ elif st.session_state.feedback == "❌ Jawaban belum tepat!":
     components.html("""
     <script>
     const ctx = new (window.parent.AudioContext || window.parent.webkitAudioContext)();
+
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
     osc.type = "square";
-    osc.frequency.value = 180;
-    gain.gain.value = 0.5;
+    osc.frequency.setValueAtTime(250, ctx.currentTime);
+    osc.frequency.setValueAtTime(140, ctx.currentTime + 0.15);
+
+    gain.gain.setValueAtTime(0.7, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
 
     osc.start();
-    osc.stop(ctx.currentTime + 0.4);
+    osc.stop(ctx.currentTime + 0.45);
     </script>
     """, height=0)
 col1, col2 = st.columns(2)
