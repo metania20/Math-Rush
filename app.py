@@ -221,6 +221,7 @@ def init():
             st.session_state[key] = value
 
 
+
 def new_question():
     import random
 
@@ -248,7 +249,7 @@ def new_question():
 
     soal_baru = (a, operasi, b)
 
-    while (
+    if (
         "last_question" in st.session_state
         and soal_baru == st.session_state.last_question
     ):
