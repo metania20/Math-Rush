@@ -333,7 +333,7 @@ if st.session_state.playing:
 remaining = level["time"] - int(
     time.time() - st.session_state.start_time
 )
-    if remaining <= 0:
+if remaining <= 0:
         st.session_state.playing = False
         st.session_state.time_up = True
         st.rerun()
