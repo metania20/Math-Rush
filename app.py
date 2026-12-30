@@ -219,11 +219,27 @@ def init():
             st.session_state[key] = value
 
 def new_question():
-    maximum = LEVELS[st.session_state.level]["max"]
-    a = random.randint(1, maximum)
-    b = random.randint(1, maximum)
+    import random
 
-    st.session_state.question = f"{a} × {b}"
+    level = LEVELS[st.session_state.level]
+
+    a = random.randint(1, level["max"])
+    b = random.randint(1, level["max"])
+
+    soal_baru = (a, b)
+
+    # Pastikan soal tidak sama dengan soal sebelumnya
+    while (
+        "last_question" in st.session_state
+        and soal_baru == st.session_state.last_question
+    ):
+        a = random.randint(1, level["max"])
+        b = random.randint(1, level["max"])
+        soal_baru = (a, b)
+
+    st.session_state.last_question = soal_baru
+    st.session_state.num1 = a
+    st.session_state.num2 = b
     st.session_state.answer = a * b
 
 def start_game(level_index):
