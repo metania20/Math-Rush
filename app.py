@@ -187,16 +187,16 @@ if "total_score" not in st.session_state:
 if "level_rewards" not in st.session_state:
     st.session_state.level_rewards = 0
 LEVELS = [
-    {"name": "Pemula", "max": 5, "target": 10, "emoji": "🌱", "reward": 50},
-    {"name": "Dasar", "max": 7, "target": 10, "emoji": "🌼", "reward": 75},
-    {"name": "Menengah", "max": 10, "target": 10, "emoji": "🔥", "reward": 100},
-    {"name": "Terampil", "max": 12, "target": 10, "emoji": "⭐", "reward": 125},
-    {"name": "Cepat", "max": 15, "target": 15, "emoji": "⚡", "reward": 150},
-    {"name": "Mahir", "max": 20, "target": 15, "emoji": "🚀", "reward": 175},
-    {"name": "Expert", "max": 25, "target": 15, "emoji": "💎", "reward": 200},
-    {"name": "Master", "max": 30, "target": 20, "emoji": "👑", "reward": 250},
-    {"name": "Legend", "max": 40, "target": 20, "emoji": "🏆", "reward": 300},
-    {"name": "Ultimate", "max": 50, "target": 20, "emoji": "🌈", "reward": 500}
+    {"name": "Pemula", "max": 5, "target": 10, "emoji": "🌱", "reward": 50, "time": 60},
+    {"name": "Dasar", "max": 7, "target": 10, "emoji": "🌼", "reward": 75, "time": 60},
+    {"name": "Menengah", "max": 10, "target": 10, "emoji": "🔥", "reward": 100, "time": 60},
+    {"name": "Terampil", "max": 12, "target": 10, "emoji": "⭐", "reward": 125, "time": 60},
+    {"name": "Cepat", "max": 15, "target": 15, "emoji": "⚡", "reward": 150, "time": 90},
+    {"name": "Mahir", "max": 20, "target": 15, "emoji": "🚀", "reward": 175, "time": 100},
+    {"name": "Expert", "max": 25, "target": 15, "emoji": "💎", "reward": 200, "time": 110},
+    {"name": "Master", "max": 30, "target": 20, "emoji": "👑", "reward": 250, "time": 120},
+    {"name": "Legend", "max": 40, "target": 20, "emoji": "🏆", "reward": 300, "time": 150},
+    {"name": "Ultimate", "max": 50, "target": 20, "emoji": "🌈", "reward": 500, "time": 180}
 ]
 
 def init():
