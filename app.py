@@ -40,6 +40,39 @@ if (!doc.body.dataset.soundReady) {
 }
 </script>
 """, height=0)
+components.html("""
+<script>
+const doc = window.parent.document;
+
+if (!doc.body.dataset.clickSoundReady) {
+    doc.body.dataset.clickSoundReady = "true";
+
+    doc.addEventListener("click", function(event) {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const AudioContext = window.parent.AudioContext ||
+                             window.parent.webkitAudioContext;
+
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.value = 850;
+
+        gain.gain.value = 0.35;
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+    });
+}
+</script>
+""", height=0)
 from streamlit_autorefresh import st_autorefresh
 
 st.set_page_config(
