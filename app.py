@@ -6,36 +6,37 @@ import streamlit.components.v1 as components
 
 components.html("""
 <script>
-const parentDoc = window.parent.document;
+const doc = window.parent.document;
 
-if (!parentDoc.body.dataset.clickSoundReady) {
-    parentDoc.body.dataset.clickSoundReady = "true";
+if (!doc.body.dataset.soundReady) {
+    doc.body.dataset.soundReady = "true";
 
-    parentDoc.addEventListener("click", function(event) {
-        const button = event.target.closest("button");
+    window.parent.playGameSound = function(type) {
+        const AudioContext = window.parent.AudioContext ||
+                             window.parent.webkitAudioContext;
+        const ctx = new AudioContext();
 
-        if (button) {
-            const audio = new (window.parent.AudioContext || 
-                               window.parent.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
 
-            const oscillator = audio.createOscillator();
-            const gain = audio.createGain();
-
-            oscillator.type = "sine";
-            oscillator.frequency.setValueAtTime(650, audio.currentTime);
-
-            gain.gain.setValueAtTime(0.12, audio.currentTime);
-            gain.gain.exponentialRampToValueAtTime(
-                0.001, audio.currentTime + 0.12
-            );
-
-            oscillator.connect(gain);
-            gain.connect(audio.destination);
-
-            oscillator.start();
-            oscillator.stop(audio.currentTime + 0.12);
+        if (type === "wrong") {
+            osc.type = "square";
+            osc.frequency.value = 180;
+        } else if (type === "correct") {
+            osc.type = "sine";
+            osc.frequency.value = 950;
+        } else {
+            osc.type = "sine";
+            osc.frequency.value = 700;
         }
-    });
+
+        gain.gain.value = 0.35;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+    };
 }
 </script>
 """, height=0)
