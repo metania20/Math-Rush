@@ -186,6 +186,7 @@ if "total_score" not in st.session_state:
 
 if "level_rewards" not in st.session_state:
     st.session_state.level_rewards = 0
+
 LEVELS = [
     {"name": "Pemula", "max": 5, "target": 10, "emoji": "🌱", "reward": 50, "time": 60},
     {"name": "Dasar", "max": 7, "target": 10, "emoji": "🌼", "reward": 75, "time": 60},
@@ -198,6 +199,7 @@ LEVELS = [
     {"name": "Legend", "max": 40, "target": 20, "emoji": "🏆", "reward": 300, "time": 150},
     {"name": "Ultimate", "max": 50, "target": 20, "emoji": "🌈", "reward": 500, "time": 180}
 ]
+
 
 def init():
     defaults = {
