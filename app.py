@@ -266,55 +266,24 @@ if st.session_state.playing:
             step=1
         )
 
-           submit = st.form_submit_button("KIRIM JAWABAN")
+        submit = st.form_submit_button("KIRIM JAWABAN")
 
-        if submit:
-            if answer == st.session_state.answer:
-                st.session_state.score += 10
-                st.session_state.correct += 1
-                st.session_state.feedback = "✅ Jawaban benar!"
+    if submit:
+        if answer == st.session_state.answer:
+            st.session_state.score += 10
+            st.session_state.correct += 1
+            st.session_state.feedback = "✅ Jawaban benar!"
+        else:
+            st.session_state.wrong += 1
+            st.session_state.feedback = "❌ Jawaban belum tepat!"
 
-                components.html("""
-                <script>
-                const ctx = new (window.parent.AudioContext || window.parent.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = "sine";
-                osc.frequency.value = 1000;
-                gain.gain.value = 0.5;
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.3);
-                </script>
-                """, height=0)
+        if st.session_state.correct >= level["target"]:
+            st.session_state.playing = False
+            st.session_state.level_complete = True
+        else:
+            new_question()
 
-            else:
-                st.session_state.wrong += 1
-                st.session_state.feedback = "❌ Jawaban belum tepat!"
-
-                components.html("""
-                <script>
-                const ctx = new (window.parent.AudioContext || window.parent.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = "square";
-                osc.frequency.value = 180;
-                gain.gain.value = 0.5;
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.4);
-                </script>
-                """, height=0)
-
-            if st.session_state.correct >= level["target"]:
-                st.session_state.playing = False
-                st.session_state.level_complete = True
-            else:
-                new_question()
-
-            st.rerun()
+        st.rerun()
 
     st.write(st.session_state.feedback)
 
