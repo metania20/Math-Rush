@@ -237,4 +237,3 @@ if st.session_state.time_up:
     if st.button("PILIH LEVEL LAIN"):
         back_to_menu()
         st.rerun()
-inan kembali dari awal.")
