@@ -330,17 +330,20 @@ if (
 if st.session_state.playing:
     level = LEVELS[st.session_state.level]
 
-remaining = level["time"] - int(
-    time.time() - st.session_state.start_time
-)
-if remaining <= 0:
+    remaining = level["time"] - int(
+        time.time() - st.session_state.start_time
+    )
+
+    if remaining <= 0:
         st.session_state.playing = False
         st.session_state.time_up = True
         st.rerun()
 
     st_autorefresh(interval=1000, key="timer")
 
-    level = LEVELS[st.session_state.level]
+    st.subheader(
+        f"{level['emoji']} Level {st.session_state.level + 1}: {level['name']}"
+    )
 
     st.subheader(
         f"{level['emoji']} Level {st.session_state.level + 1}: {level['name']}"
