@@ -228,7 +228,6 @@ def new_question():
 
     soal_baru = (a, b)
 
-    # Pastikan soal tidak sama dengan soal sebelumnya
     while (
         "last_question" in st.session_state
         and soal_baru == st.session_state.last_question
@@ -236,6 +235,12 @@ def new_question():
         a = random.randint(1, level["max"])
         b = random.randint(1, level["max"])
         soal_baru = (a, b)
+
+    st.session_state.last_question = soal_baru
+
+    # Menyimpan pertanyaan dan jawaban
+    st.session_state.question = f"{a} × {b}"
+    st.session_state.answer = a * b
 
     st.session_state.last_question = soal_baru
     st.session_state.num1 = a
