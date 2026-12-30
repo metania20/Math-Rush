@@ -290,32 +290,30 @@ if (
     st.write("Pilih level permainan yang ingin kamu coba.")
     st.markdown("---")
 
-    for i in range(0, len(LEVELS), 2):
-        cols = st.columns(2)
+   with cols[j]:
+    level = LEVELS[level_index]
 
-        for j in range(2):
-            level_index = i + j
+    st.markdown(
+        f"""
+        <div class="level-card">
+            <h3>{level['emoji']} LEVEL {level_index + 1}</h3>
+            <h4>{level['name'].upper()}</h4>
+            <p>✖️ Perkalian 1–{level['max']}</p>
+            <p>📝 {level['target']} soal</p>
+            <p>⏱️ {level['time']} detik</p>
+            <p>🏆 Hadiah: {level['reward']} poin</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-            if level_index < len(LEVELS):
-                level = LEVELS[level_index]
-
-                with cols[j]:
-                    terbuka = True
-                    st.markdown(
-                        f"### {level['emoji']} LEVEL {level_index + 1}"
-                    )
-                    st.write(f"**{level['name'].upper()}**")
-                    st.write(f"Perkalian 1–{level['max']}")
-                    st.write(f"{level['target']} soal")
-                    st.write(f"🏆 Hadiah: {level['reward']} poin")
-
-                    if terbuka:
-                        if st.button(
-                            f"🔓 PILIH {level['name'].upper()}",
-                            key=f"level_{level_index}"
-                        ):
-                            start_game(level_index)
-                            st.rerun()
+    if st.button(
+        f"🌸 PILIH LEVEL {level_index + 1}",
+        key=f"level_{level_index}",
+        use_container_width=True
+    ):
+        start_game(level_index)
+        st.rerun()
                     else:
                         st.button(
                             "🔒 TERKUNCI",
