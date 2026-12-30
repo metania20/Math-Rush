@@ -174,6 +174,18 @@ h1, h2, h3, p, label {
 </style>
 """, unsafe_allow_html=True)
 
+# INISIALISASI PROGRES
+if "unlocked_level" not in st.session_state:
+    st.session_state.unlocked_level = 0
+
+if "level_stars" not in st.session_state:
+    st.session_state.level_stars = {}
+
+if "total_score" not in st.session_state:
+    st.session_state.total_score = 0
+
+if "level_rewards" not in st.session_state:
+    st.session_state.level_rewards = 0
 LEVELS = [
     {"name": "Pemula", "max": 5, "target": 10, "emoji": "🌱", "reward": 50},
     {"name": "Dasar", "max": 7, "target": 10, "emoji": "🌼", "reward": 75},
@@ -293,19 +305,6 @@ if (
 
     st.markdown("---")
     st.info("⏱ Setiap level memiliki batas waktu 60 detik.")
-
-# INISIALISASI PROGRES
-if "unlocked_level" not in st.session_state:
-    st.session_state.unlocked_level = 0
-
-if "level_stars" not in st.session_state:
-    st.session_state.level_stars = {}
-
-if "total_score" not in st.session_state:
-    st.session_state.total_score = 0
-
-if "level_rewards" not in st.session_state:
-    st.session_state.level_rewards = 0
 
 # PERMAINAN
 if st.session_state.playing:
